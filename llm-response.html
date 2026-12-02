@@ -3,20 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OpenCluely</title>
+    <title>Interviewmax</title>
     <script src="lib/markdown.js"></script>
     <script src="lib/mathrender.js"></script>
     <style>
-        .text-white { color: white; }
-        .text-gray-300 { color: #d1d5db; }
-        .text-sm { font-size: 0.875rem; }
-        .font-medium { font-weight: 500; }
+        :root {
+            color-scheme: dark;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+            font-size: 16px;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .text-white { color: #f8fafc; }
+        .text-gray-300 { color: #e2e8f0; }
+        .text-sm { font-size: 0.9375rem; }
+        .font-medium { font-weight: 600; }
         .mr-2 { margin-right: 0.5rem; }
 
         body {
-            background: linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(20, 20, 20, 0.5) 100%);;
+            background: transparent;
             -webkit-app-region: no-drag;
-            color: white;
+            color: #f8fafc;
+            font-family: inherit;
             margin: 0;
             padding: 0;
             overflow: hidden;
@@ -27,48 +36,97 @@
             -webkit-app-region: no-drag;
         }
         .markdown-content {
-            line-height: 1.6;
-            color: white;
-            font-size: 0.875rem;
+            max-width: 72ch;
+            line-height: 1.65;
+            color: #f8fafc;
+            font-size: 1rem;
+            font-weight: 450;
+            letter-spacing: 0.005em;
+            overflow-wrap: anywhere;
         }
         .markdown-content h1, .markdown-content h2, .markdown-content h3 {
-            margin-top: 1.2rem;
-            margin-bottom: 0.8rem;
-            font-weight: bold;
-            color: white;
+            margin-top: 1.25rem;
+            margin-bottom: 0.65rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: #ffffff;
+            text-wrap: balance;
         }
-        .markdown-content h1 { font-size: 1.2rem; }
-        .markdown-content h2 { font-size: 1.1rem; }
-        .markdown-content h3 { font-size: 1rem; }
-        .markdown-content p { margin-bottom: 0.8rem; color: white; font-size: 0.875rem; }
-        .markdown-content ul, .markdown-content ol { margin-bottom: 0.8rem; padding-left: 1.2rem; font-size: 0.875rem; }
-        .markdown-content li { margin-bottom: 0.4rem; color: white; font-size: 0.875rem; }
-        .markdown-content code { 
-            background-color: rgba(0, 0, 0, 0.4); 
-            padding: 0.2rem 0.4rem; 
-            border-radius: 0.25rem; 
-            font-family: 'Courier New', monospace;
-            color: #e5e7eb;
+        .markdown-content h1 { font-size: 1.35rem; }
+        .markdown-content h2 { font-size: 1.2rem; }
+        .markdown-content h3 { font-size: 1.075rem; }
+        .markdown-content p {
+            margin: 0 0 0.9rem;
+            color: #f8fafc;
+            font-size: 1rem;
+            text-wrap: pretty;
         }
-        .markdown-content pre { 
-            background-color: rgba(0, 0, 0, 0.4); 
-            padding: 1rem; 
-            border-radius: 0.5rem; 
+        .markdown-content ul, .markdown-content ol {
+            margin: 0 0 1rem;
+            padding-left: 1.35rem;
+            font-size: 1rem;
+        }
+        .markdown-content li {
+            margin-bottom: 0.45rem;
+            padding-left: 0.15rem;
+            color: #f8fafc;
+            font-size: 1rem;
+            text-wrap: pretty;
+        }
+        .markdown-content li::marker { color: #93c5fd; }
+        .markdown-content a {
+            color: #93c5fd;
+            text-decoration: underline;
+            text-decoration-color: rgba(147, 197, 253, 0.65);
+            text-underline-offset: 0.18em;
+        }
+        .markdown-content a:hover { color: #bfdbfe; }
+        .markdown-content code {
+            background-color: rgba(0, 0, 0, 0.48);
+            padding: 0.12rem 0.35rem;
+            border-radius: 0.3rem;
+            font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+            font-size: 0.9em;
+            color: #f1f5f9;
+        }
+        .markdown-content pre {
+            background-color: rgba(0, 0, 0, 0.48);
+            padding: 1rem;
+            border-radius: 0.65rem;
             margin: 1rem 0;
             overflow-x: auto;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.16);
         }
-        .markdown-content pre code { 
-            background-color: transparent; 
-            padding: 0; 
-            color: #e5e7eb;
+        .markdown-content pre code {
+            background-color: transparent;
+            padding: 0;
+            color: #f1f5f9;
+            font-size: 0.875rem;
+            line-height: 1.55;
         }
         .markdown-content blockquote {
-            border-left: 4px solid #6b7280;
+            border-left: 2px solid #93c5fd;
             padding-left: 1rem;
             margin: 1rem 0;
-            font-style: italic;
-            color: #d1d5db;
+            color: #e2e8f0;
+        }
+        .markdown-content table {
+            display: block;
+            max-width: 100%;
+            overflow-x: auto;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9375rem;
+        }
+        .markdown-content th, .markdown-content td {
+            padding: 0.55rem 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            text-align: left;
+        }
+        .markdown-content th {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            font-weight: 650;
         }
         .math {
             font-family: 'Cambria Math', 'STIX Two Math', 'Latin Modern Math', Georgia, serif;
@@ -111,9 +169,13 @@
             height: 100%;
             overflow-y: auto;
             overflow-x: auto;
-            padding: 1rem;
+            padding: 1.25rem 1.4rem;
             box-sizing: border-box;
             scroll-behavior: smooth;
+            background: rgba(8, 12, 19, 0.86);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 12px;
         }
 
         /* Full content layout */
@@ -127,30 +189,36 @@
 
         .full-content-inner {
             height: 100%;
-            background-color: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border-radius: 0.5rem;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(8, 12, 19, 0.86);
+            backdrop-filter: blur(16px);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
             overflow-y: auto;
             overflow-x: auto;
-            padding: 1rem;
+            padding: 1.35rem 1.6rem;
             box-sizing: border-box;
             scroll-behavior: smooth;
+            font-style: normal;
         }
 
-        /* Hide scrollbars completely while maintaining scrollability */
-        .panel-content::-webkit-scrollbar, 
-        .full-content-inner::-webkit-scrollbar {
-            width: 0px;
-            height: 0px;
-            display: none;
+        /* Keep scroll position discoverable without adding visual weight. */
+        .panel-content, .full-content-inner {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(226, 232, 240, 0.35) transparent;
         }
-        
-        /* For Firefox and other browsers */
-        .panel-content, 
-        .full-content-inner {
-            scrollbar-width: none;
-            -ms-overflow-style: none;
+        .panel-content::-webkit-scrollbar, .full-content-inner::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .panel-content::-webkit-scrollbar-thumb, .full-content-inner::-webkit-scrollbar-thumb {
+            background: rgba(226, 232, 240, 0.35);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            background-clip: padding-box;
+        }
+        .panel-content:focus-visible, .full-content-inner:focus-visible {
+            outline: 2px solid #93c5fd;
+            outline-offset: -3px;
         }
 
         /* Code block styling */
@@ -164,7 +232,7 @@
             background-color: rgba(0, 0, 0, 0.4);
             padding: 0.5rem 0.75rem;
             border-radius: 0.5rem 0.5rem 0 0;
-            font-family: 'Courier New', monospace;
+            font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
             font-size: 0.75rem;
             color: #d1d5db;
             font-weight: bold;
@@ -200,8 +268,7 @@
             align-items: center;
             justify-content: center;
             height: 100vh;
-            background-color: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(8px);
+            background: transparent;
         }
         
         .loading-compact {
@@ -341,13 +408,14 @@
             justify-content: space-between;
             padding: 0 10px;
             box-sizing: border-box;
-            background: linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.04) 100%);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255,255,255,0.12);
+            background: rgba(8, 12, 19, 0.82);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255,255,255,0.16);
             z-index: 50;
-            color: #e5e7eb;
-            font-size: 12px;
-            letter-spacing: 0.3px;
+            color: #f8fafc;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.01em;
         }
         .window-title {
             pointer-events: none;
@@ -360,8 +428,8 @@
             -webkit-app-region: no-drag;
         }
         .window-btn {
-            width: 22px;
-            height: 22px;
+            width: 26px;
+            height: 26px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -402,19 +470,84 @@
             background: rgba(0,0,0,0.5); 
             color: rgba(255,255,255,0.9); 
             border: 1px solid rgba(255,255,255,0.2); 
-            padding: 4px 8px; 
-            font-size: 11px; 
+            padding: 6px 10px; 
+            font-size: 12px; 
             border-radius: 4px; 
             cursor: pointer; 
             -webkit-app-region: no-drag; 
             transition: background 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
         }
-        .copy-btn:hover { background: rgba(0,0,0,0.7); }
+        .copy-btn:hover { background: rgba(15, 23, 42, 0.95); border-color: rgba(255,255,255,0.4); }
+        .copy-btn:focus-visible, .window-btn:focus-visible {
+            outline: 2px solid #93c5fd;
+            outline-offset: 2px;
+        }
         .copy-btn.copied { 
             background: rgba(76,175,80,0.85); 
             border-color: rgba(76,175,80,0.95); 
             transform: scale(0.98);
         }
+    
+        /* Original OpenCluely response surfaces; retain Interviewmax typography. */
+        body {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(20, 20, 20, 0.5) 100%) !important;
+        }
+        .main-container, .split-layout, .text-panel, .code-panel, .full-content {
+            background: transparent !important;
+        }
+        .panel-content { background: transparent !important; border: 0 !important; }
+        .full-content-inner {
+            background: rgba(255, 255, 255, 0.05) !important;
+            backdrop-filter: blur(10px) !important;
+            -webkit-backdrop-filter: blur(10px) !important;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: none !important;
+        }
+        .code-block { background: rgba(0, 0, 0, 0.3) !important; }
+        .code-header { background: rgba(0, 0, 0, 0.4) !important; }
+        .code-content { background: rgba(0, 0, 0, 0.2) !important; }
+        .markdown-content code { background: rgba(0, 0, 0, 0.4) !important; }
+        .markdown-content pre { background: rgba(0, 0, 0, 0.4) !important; }
+        .markdown-content pre code, .code-content pre, .code-content code {
+            background: transparent !important;
+        }
+        .window-header {
+            background: linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.04) 100%) !important;
+            backdrop-filter: blur(10px) !important;
+            -webkit-backdrop-filter: blur(10px) !important;
+            border-bottom: 1px solid rgba(255,255,255,0.12) !important;
+            box-shadow: none !important;
+        }
+        .window-btn { background: rgba(255,255,255,0.06) !important; }
+        .window-btn:hover { background: rgba(255,255,255,0.12) !important; }
+        .window-btn-close:hover { background: rgba(239, 68, 68, 0.25) !important; }
+        .copy-btn { background: rgba(0,0,0,0.5) !important; }
+        .copy-btn:hover { background: rgba(0,0,0,0.7) !important; }
+        .copy-btn.copied { background: rgba(76,175,80,0.85) !important; }
+        .loading {
+            background: rgba(255, 255, 255, 0.1) !important;
+            backdrop-filter: blur(8px) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
+        }
+
+    
+        /* OpenCluely response typography. */
+        :root { font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !important; }
+        body { font-family: inherit !important; }
+        .text-sm { font-size: 0.875rem !important; }
+        .font-medium { font-weight: 500 !important; }
+        .markdown-content { font-size: 0.875rem !important; line-height: 1.6 !important; font-weight: 400 !important; letter-spacing: normal !important; }
+        .markdown-content h1, .markdown-content h2, .markdown-content h3 { font-weight: 700 !important; }
+        .markdown-content h1 { font-size: 1.2rem !important; }
+        .markdown-content h2 { font-size: 1.1rem !important; }
+        .markdown-content h3 { font-size: 1rem !important; }
+        .markdown-content p, .markdown-content ul, .markdown-content ol, .markdown-content li { font-size: 0.875rem !important; }
+        .markdown-content code { font-family: 'Courier New', monospace !important; }
+        .code-header { font-family: 'Courier New', monospace !important; font-size: 0.75rem !important; font-weight: 700 !important; }
+        .window-header { font-size: 12px !important; letter-spacing: 0.3px !important; }
+        .copy-btn { font-size: 11px !important; }
+
     </style>
 </head>
 <body class="text-white">

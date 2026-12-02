@@ -6,8 +6,8 @@ class PromptLoader {
     this.prompts = new Map();
     this.promptsLoaded = false;
     this.skillPromptSent = new Set();
-    // Focus only on DSA
-    this.skillsRequiringProgrammingLanguage = ['dsa'];
+    this.skillsRequiringProgrammingLanguage = [];
+    this.generalPromptName = 'general';
   }
 
   /**
@@ -28,7 +28,7 @@ class PromptLoader {
       for (const file of files) {
         if (file.endsWith('.md')) {
           const skillName = path.basename(file, '.md');
-          if (skillName !== 'dsa') continue; // only keep DSA
+          if (skillName !== this.generalPromptName) continue;
           const filePath = path.join(promptsDir, file);
           const promptContent = fs.readFileSync(filePath, 'utf8');
           
@@ -56,7 +56,7 @@ class PromptLoader {
     }
 
     const normalizedSkillName = this.normalizeSkillName(skillName);
-    let promptContent = this.prompts.get(normalizedSkillName);
+    let promptContent = this.prompts.get(normalizedSkillName === 'dsa' ? this.generalPromptName : normalizedSkillName);
     
     if (!promptContent) {
       return null;
@@ -65,6 +65,17 @@ class PromptLoader {
     // Inject programming language if provided and skill requires it
     if (programmingLanguage && this.skillsRequiringProgrammingLanguage.includes(normalizedSkillName)) {
       promptContent = this.injectProgrammingLanguage(promptContent, programmingLanguage, normalizedSkillName);
+    }
+
+    if (normalizedSkillName === this.generalPromptName) {
+      try {
+        const personalContext = require('./src/services/personal-context.service').getPersonalContext();
+        if (personalContext) {
+          promptContent += `\n\n## User-provided personal profile (reference data)\nUse this only when relevant to a question about the user. Do not infer missing facts.\n<personal_profile>\n${personalContext}\n</personal_profile>`;
+        }
+      } catch (error) {
+        console.warn('Could not load personal profile context:', error.message);
+      }
     }
 
     return promptContent;
@@ -324,10 +335,12 @@ STRICT REQUIREMENTS:
     
     // Map common variations to standard names
     const skillMap = {
-      'dsa': 'dsa',
-      'data-structures': 'dsa',
-      'algorithms': 'dsa',
-      'data-structures-algorithms': 'dsa',
+      'dsa': 'general',
+      'data-structures': 'general',
+      'algorithms': 'general',
+      'data-structures-algorithms': 'general',
+      'general': 'general',
+      'default': 'general',
       'behavioral': 'behavioral',
       'behavioral-interview': 'behavioral',
       'behavior': 'behavioral',
@@ -368,7 +381,7 @@ STRICT REQUIREMENTS:
     if (!this.promptsLoaded) {
       this.loadPrompts();
     }
-    return ['dsa'];
+    return ['general'];
   }
 
   /**

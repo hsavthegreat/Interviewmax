@@ -1,4 +1,4 @@
-const { desktopCapturer, screen } = require('electron');
+const { BrowserWindow, desktopCapturer, screen } = require('electron');
 const logger = require('../core/logger').createServiceLogger('CAPTURE');
 
 class CaptureService {
@@ -32,7 +32,7 @@ class CaptureService {
     this.isProcessing = true;
     const startTime = Date.now();
     try {
-      const { image, metadata } = await this.captureScreenshot(options);
+      const { image, metadata } = await this.captureBackgroundScreenshot(options);
 
       // Crop if area specified
       let finalImage = image;
@@ -61,6 +61,41 @@ class CaptureService {
       };
     } finally {
       this.isProcessing = false;
+    }
+  }
+
+  /**
+   * Electron captures the composited desktop, so our transparent overlay
+   * windows would otherwise appear in the screenshot. Hide every app window
+   * briefly, capture the background, then restore only windows that were
+   * visible before capture without taking focus away from the active app.
+   */
+  async captureBackgroundScreenshot(options = {}) {
+    const windows = BrowserWindow.getAllWindows();
+    const visibleWindows = [];
+
+    try {
+      for (const window of windows) {
+        if (window.isDestroyed()) continue;
+        if (window.isVisible()) visibleWindows.push(window);
+        window.hide();
+      }
+
+      // Let the desktop compositor apply the hide before requesting pixels.
+      await new Promise((resolve) => setTimeout(resolve, 120));
+      return await this.captureScreenshot(options);
+    } finally {
+      for (const window of visibleWindows) {
+        if (!window.isDestroyed()) {
+          try {
+            window.showInactive();
+          } catch (error) {
+            logger.warn('Failed to restore a window after screenshot capture', {
+              error: error.message
+            });
+          }
+        }
+      }
     }
   }
 

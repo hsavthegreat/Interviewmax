@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const windowGapInput = document.getElementById('windowGap');
     const codingLanguageSelect = document.getElementById('codingLanguage');
     const activeSkillSelect = document.getElementById('activeSkill');
+    const personalContextInput = document.getElementById('personalContext');
     const iconGrid = document.getElementById('iconGrid');
 
     // Check if window.api exists
@@ -96,6 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (settings.activeSkill && activeSkillSelect) activeSkillSelect.value = settings.activeSkill;
+        if (personalContextInput) personalContextInput.value = settings.personalContext || '';
 
         // Handle icon selection
         const selectedIcon = settings.selectedIcon || settings.appIcon;
@@ -150,6 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (windowGapInput) settings.windowGap = windowGapInput.value;
         if (codingLanguageSelect) settings.codingLanguage = codingLanguageSelect.value;
         if (activeSkillSelect) settings.activeSkill = activeSkillSelect.value;
+        if (personalContextInput) settings.personalContext = personalContextInput.value;
         
         window.api.send('save-settings', settings);
     };
@@ -196,7 +199,8 @@ document.addEventListener('DOMContentLoaded', () => {
         whisperResponseTargetSelect,
         whisperSegmentMsInput,
         geminiKeyInput,
-        windowGapInput
+        windowGapInput,
+        personalContextInput
     ];
 
     inputs.forEach(input => {

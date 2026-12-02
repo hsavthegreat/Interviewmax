@@ -313,12 +313,19 @@
                     </div>
                     <div class="settings-item">
                         <div>
-                            <div class="settings-item-label">Active Skill</div>
-                            <div class="settings-item-description">Choose your current focus area</div>
+                            <div class="settings-item-label">Response Mode</div>
+                            <div class="settings-item-description">General-purpose answers for any topic</div>
                         </div>
                         <select class="input-field" id="activeSkill">
-                            <option value="dsa">Data Structures & Algorithms</option>
+                            <option value="general">General</option>
                         </select>
+                    </div>
+                    <div class="settings-item" style="align-items: flex-start; flex-direction: column; gap: 8px;">
+                        <div>
+                            <div class="settings-item-label">Your Profile / Resume</div>
+                            <div class="settings-item-description">Stored locally on this device and sent to Gemini with requests. The assistant uses it only when a question is about you.</div>
+                        </div>
+                        <textarea class="input-field" id="personalContext" rows="8" maxlength="20000" placeholder="Paste your resume, experience, projects, education, or other details you want the assistant to know." style="width: 100%; resize: vertical; line-height: 1.4;"></textarea>
                     </div>
                 </div>
             </div>

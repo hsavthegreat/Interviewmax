@@ -10,7 +10,7 @@ class MainWindowUI {
     constructor() {
         this.isInteractive = false;
         this.isHidden = false;
-        this.currentSkill = 'dsa'; // Default, will be updated from settings
+        this.currentSkill = 'general'; // Default, will be updated from settings
         this.statusDot = null;
         this.skillIndicator = null;
         this.micButton = null;
@@ -24,9 +24,7 @@ class MainWindowUI {
         this._captureInterval = null;
         
         // Define available skills for navigation
-        this.availableSkills = [
-            'dsa'
-        ];
+        this.availableSkills = ['general'];
         
         this.init();
     }
@@ -291,7 +289,7 @@ class MainWindowUI {
         // Skill indicator click handler toggles DSA skill
         this.skillIndicator.addEventListener('click', () => {
             if (!this.isInteractive) return;
-            const newSkill = 'dsa';
+            const newSkill = 'general';
             if (window.electronAPI && window.electronAPI.updateActiveSkill) {
                 window.electronAPI.updateActiveSkill(newSkill).then(() => {
                     this.handleSkillActivated(newSkill);
@@ -519,7 +517,8 @@ class MainWindowUI {
     handleLLMResponse(data) {
         const skill = data.skill || data.metadata?.skill || 'General';
         const skillNames = {
-            'dsa': 'DSA',
+            'dsa': 'General',
+            'general': 'General',
             'behavioral': 'Behavioral', 
             'sales': 'Sales',
             'presentation': 'Presentation',
@@ -758,7 +757,8 @@ class MainWindowUI {
 
     updateSkillIndicator() {
         const skillNames = {
-            'dsa': 'DSA',
+            'dsa': 'General',
+            'general': 'General',
             'behavioral': 'Behavioral', 
             'sales': 'Sales',
             'presentation': 'Presentation',
@@ -871,7 +871,8 @@ class MainWindowUI {
 
     showSkillChangeNotification(skill, direction) {
         const skillNames = {
-            'dsa': 'DSA',
+            'dsa': 'General',
+            'general': 'General',
             'behavioral': 'Behavioral', 
             'sales': 'Sales',
             'presentation': 'Presentation',

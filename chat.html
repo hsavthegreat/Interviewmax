@@ -14,42 +14,40 @@
         margin: 0;
         padding: 0;
         overflow: hidden;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
           sans-serif;
+        font-size: 16px;
+        color: #f8fafc;
       }
 
       .chat-container {
         width: 100%;
         height: 100vh;
-        background: linear-gradient(
-          135deg,
-          rgba(0, 0, 0, 0.3) 0%,
-          rgba(20, 20, 20, 0.4) 100%
-        );
-        backdrop-filter: blur(25px);
+        background: rgba(7, 11, 18, 0.82);
+        backdrop-filter: blur(22px);
         border-radius: 12px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        box-shadow: 0 4px 25px rgba(0, 0, 0, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
         display: flex;
         flex-direction: column;
         -webkit-app-region: drag;
       }
       .chat-header {
-        padding: 16px 20px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 14px 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
         display: flex;
         align-items: center;
         justify-content: space-between;
         -webkit-app-region: drag;
-        background: rgba(0, 0, 0, 0.2);
-        backdrop-filter: blur(10px);
+        background: rgba(5, 9, 15, 0.72);
+        backdrop-filter: blur(14px);
         cursor: move;
         flex-shrink: 0;
       }
       .header-title {
         color: rgba(255, 255, 255, 0.95);
-        font-size: 14px;
-        font-weight: 600;
+        font-size: 15px;
+        font-weight: 650;
         display: flex;
         align-items: center;
         gap: 8px;
@@ -65,7 +63,7 @@
       .icon-button {
         background: rgba(255, 255, 255, 0.12);
         border: 1px solid rgba(255, 255, 255, 0.18);
-        color: rgba(255, 255, 255, 0.9);
+        color: #f8fafc;
         border-radius: 6px;
         padding: 6px 10px;
         cursor: pointer;
@@ -100,7 +98,7 @@
       }
       .chat-messages {
         flex: 1;
-        padding: 20px;
+        padding: 18px;
         overflow-y: auto;
         overflow-x: hidden;
         -webkit-app-region: no-drag;
@@ -109,18 +107,21 @@
       }
       .message {
         margin-bottom: 16px;
-        padding: 12px 16px;
-        background: rgba(255, 255, 255, 0.08);
-        border-radius: 8px;
-        border-left: 3px solid rgba(255, 255, 255, 0.2);
-        backdrop-filter: blur(5px);
+        padding: 14px 16px;
+        background: rgba(8, 13, 21, 0.74);
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-left: 1px solid rgba(226, 232, 240, 0.45);
+        backdrop-filter: blur(8px);
         word-wrap: break-word;
         word-break: break-word;
         /* Removed all height restrictions */
         position: relative;
       }
       .message.transcription {
-        background: rgba(76, 175, 80, 0.15);
+        background: rgba(12, 36, 26, 0.82);
+        border-color: rgba(110, 231, 183, 0.28);
+        border-left-color: #6ee7b7;
         animation: fadeInSlide 0.1s ease-out;
         position: relative;
       }
@@ -143,26 +144,29 @@
         from {
           opacity: 0;
           transform: translateX(-20px);
-          background: rgba(76, 175, 80, 0.3);
+          background: rgba(12, 36, 26, 0.92);
         }
         to {
           opacity: 1;
           transform: translateX(0);
-          background: rgba(76, 175, 80, 0.15);
+          background: rgba(12, 36, 26, 0.82);
         }
       }
       .message.system {
-        background: rgba(33, 150, 243, 0.1);
+        background: rgba(12, 31, 47, 0.82);
+        border-left-color: #7dd3fc;
       }
       .message.error {
-        background: rgba(244, 67, 54, 0.1);
+        background: rgba(54, 19, 25, 0.86);
+        border-left-color: #fca5a5;
       }
       .message.user {
-        background: rgba(255, 152, 0, 0.1);
+        background: rgba(48, 31, 13, 0.84);
+        border-left-color: #fdba74;
       }
       .message.assistant {
-        background: rgba(156, 39, 176, 0.1);
-        border-left: 3px solid #9c27b0;
+        background: rgba(30, 20, 42, 0.86);
+        border-left: 1px solid #d8b4fe;
         /* Removed all height restrictions and overflow hidden */
         display: block;
       }
@@ -204,16 +208,16 @@
       .message.assistant .bullet-point {
         margin: 4px 0;
         padding-left: 8px;
-        line-height: 1.4;
+        line-height: 1.5;
         word-wrap: break-word;
         word-break: break-word;
         overflow-wrap: break-word;
       }
       
       .message.assistant .numbered-point {
-        margin: 4px 0;
+        margin: 5px 0;
         padding-left: 16px;
-        line-height: 1.4;
+        line-height: 1.5;
         position: relative;
         counter-increment: list-counter;
         word-wrap: break-word;
@@ -226,7 +230,7 @@
         position: absolute;
         left: 0;
         font-weight: 500;
-        color: rgba(156, 39, 176, 0.8);
+        color: #e9d5ff;
       }
       
       .message.assistant {
@@ -247,20 +251,21 @@
         background: rgba(0, 0, 0, 0.3);
         padding: 2px 4px;
         border-radius: 3px;
-        font-family: 'Monaco', 'Menlo', monospace;
-        font-size: 11px;
-        color: #64ffda;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 0.875rem;
+        color: #a7f3d0;
         display: inline;
       }
       
       /* Ensure code blocks are fully visible */
       .message.assistant pre {
-        background: rgba(0, 0, 0, 0.4);
-        padding: 8px 12px;
+        background: rgba(3, 7, 12, 0.72);
+        padding: 12px 14px;
         border-radius: 6px;
-        font-family: 'Monaco', 'Menlo', monospace;
-        font-size: 11px;
-        color: #64ffda;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 0.875rem;
+        line-height: 1.55;
+        color: #a7f3d0;
         overflow-x: auto;
         white-space: pre-wrap;
         word-wrap: break-word;
@@ -284,14 +289,14 @@
         color: rgba(255, 255, 255, 0.9);
         border: 1px solid rgba(255, 255, 255, 0.2);
         padding: 4px 8px;
-        font-size: 11px;
-        border-radius: 4px;
+        font-size: 12px;
+        border-radius: 5px;
         cursor: pointer;
         -webkit-app-region: no-drag;
         transition: background 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
       }
       .copy-btn:hover {
-        background: rgba(0,0,0,0.7);
+        background: rgba(3, 7, 12, 0.9);
       }
       .copy-btn.copied {
         background: rgba(76, 175, 80, 0.8);
@@ -307,8 +312,8 @@
       }
       
       .message.assistant li {
-        margin: 4px 0;
-        line-height: 1.4;
+        margin: 5px 0;
+        line-height: 1.5;
       }
       
       /* Ensure headings are fully visible */
@@ -323,12 +328,12 @@
         color: rgba(255, 255, 255, 1);
       }
       
-      .message.assistant h1 { font-size: 16px; }
-      .message.assistant h2 { font-size: 15px; }
-      .message.assistant h3 { font-size: 14px; }
+      .message.assistant h1 { font-size: 1.25rem; }
+      .message.assistant h2 { font-size: 1.15rem; }
+      .message.assistant h3 { font-size: 1.05rem; }
       .message.assistant h4,
       .message.assistant h5,
-      .message.assistant h6 { font-size: 13px; }
+      .message.assistant h6 { font-size: 1rem; }
       
       /* Ensure paragraphs are fully visible */
       .message.assistant p {
@@ -337,11 +342,10 @@
       
       /* Ensure blockquotes are fully visible */
       .message.assistant blockquote {
-        border-left: 3px solid rgba(156, 39, 176, 0.5);
+        border-left: 1px solid #d8b4fe;
         padding-left: 12px;
-        margin: 8px 0;
-        font-style: italic;
-        color: rgba(255, 255, 255, 0.8);
+        margin: 10px 0;
+        color: #e9d5ff;
       }
       
       /* Thinking indicator animation */
@@ -386,16 +390,16 @@
         }
       }
       .message-time {
-        color: rgba(255, 255, 255, 0.6);
-        font-size: 11px;
-        margin-bottom: 4px;
+        color: #cbd5e1;
+        font-size: 12px;
+        margin-bottom: 5px;
         font-weight: 500;
       }
       .message-text {
-        color: rgba(255, 255, 255, 0.95);
-        font-size: 13px;
-        line-height: 1.4;
-        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        color: #f8fafc;
+        font-size: 1rem;
+        line-height: 1.55;
+        font-weight: 450;
         word-wrap: break-word;
         word-break: break-word;
         white-space: pre-wrap;
@@ -412,31 +416,34 @@
         line-height: 0;
       }
       .chat-input {
-        padding: 16px 20px;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 14px 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
         -webkit-app-region: no-drag;
-        background: rgba(0, 0, 0, 0.2);
-        backdrop-filter: blur(10px);
+        background: rgba(5, 9, 15, 0.72);
+        backdrop-filter: blur(14px);
         flex-shrink: 0;
       }
       .input-container {
         display: flex;
         align-items: center;
         gap: 12px;
-        background: rgba(255, 255, 255, 0.1);
-        border-radius: 8px;
+        background: rgba(8, 13, 21, 0.78);
+        border-radius: 10px;
         padding: 8px 12px;
-        border: 1px solid rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.22);
         -webkit-app-region: no-drag;
+      }
+      .input-container:focus-within {
+        border-color: rgba(147, 197, 253, 0.75);
+        box-shadow: 0 0 0 2px rgba(147, 197, 253, 0.16);
       }
       .input-field {
         flex: 1;
         background: transparent;
         border: none;
-        color: rgba(255, 255, 255, 0.95);
-        font-size: 13px;
+        color: #f8fafc;
+        font-size: 0.9375rem;
         outline: none;
-        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
         /* make it work well as multiline */
         resize: none;
         line-height: 1.4;
@@ -448,14 +455,14 @@
         outline: none;
       }
       .input-field::placeholder {
-        color: rgba(255, 255, 255, 0.5);
+        color: #cbd5e1;
       }
       .send-button {
-        background: rgba(255, 255, 255, 0.15);
-        border: none;
-        border-radius: 6px;
-        padding: 6px 10px;
-        color: rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 7px;
+        padding: 7px 11px;
+        color: #f8fafc;
         cursor: pointer;
         transition: all 0.2s;
         -webkit-app-region: no-drag;
@@ -466,8 +473,8 @@
       }
       .status-message {
         text-align: center;
-        color: rgba(255, 255, 255, 0.7);
-        font-size: 12px;
+        color: #e2e8f0;
+        font-size: 0.875rem;
         padding: 20px;
         font-style: italic;
         text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
@@ -499,8 +506,8 @@
         box-shadow: 0 0 15px rgba(255, 71, 87, 0.4);
       }
       .help-text {
-        color: rgba(255, 255, 255, 0.7);
-        font-size: 11px;
+        color: #e2e8f0;
+        font-size: 0.8125rem;
         text-align: center;
         padding: 10px;
         line-height: 1.4;
@@ -551,13 +558,30 @@
         top: 60px;
         left: 50%;
         transform: translateX(-50%);
-        background: rgba(0, 0, 0, 0);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(203, 203, 203, 0.3);
+        background: rgba(7, 11, 18, 0.9);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
         border-radius: 20px;
         padding: 8px 16px;
         z-index: 1000;
         pointer-events: none;
+      }
+
+      .chat-messages {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(226, 232, 240, 0.35) transparent;
+      }
+      .chat-messages::-webkit-scrollbar { width: 8px; }
+      .chat-messages::-webkit-scrollbar-thumb {
+        background: rgba(226, 232, 240, 0.35);
+        border: 2px solid transparent;
+        border-radius: 8px;
+        background-clip: padding-box;
+      }
+      .icon-button:focus-visible, .mic-button:focus-visible,
+      .send-button:focus-visible, .input-field:focus-visible {
+        outline: 2px solid #93c5fd;
+        outline-offset: 2px;
       }
 
       .listening-indicator.active {
@@ -624,15 +648,15 @@
       }
 
       .listening-text {
-        color: rgba(255, 255, 255, 0.9);
-        font-size: 11px;
-        font-weight: 500;
+        color: #f8fafc;
+        font-size: 0.8125rem;
+        font-weight: 600;
         letter-spacing: 0.5px;
       }
 
       .listening-duration {
-        color: rgba(76, 175, 80, 0.8);
-        font-size: 10px;
+        color: #86efac;
+        font-size: 0.75rem;
         font-family: monospace;
         margin-left: 4px;
       }
@@ -643,13 +667,14 @@
         bottom: 80px;
         left: 20px;
         right: 20px;
-        background: rgba(0, 0, 0, 0.028);
-        backdrop-filter: blur(15px);
-        border: 1px solid rgba(76, 175, 80, 0.3);
-        border-radius: 8px;
-        padding: 12px;
-        color: rgba(255, 255, 255, 0.8);
-        font-size: 12px;
+        background: rgba(7, 11, 18, 0.9);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(110, 231, 183, 0.38);
+        border-radius: 10px;
+        padding: 14px;
+        color: #f8fafc;
+        font-size: 0.9375rem;
+        line-height: 1.5;
         font-style: italic;
         z-index: 999;
         pointer-events: none;
@@ -671,6 +696,89 @@
           transform: translateY(0);
         }
       }
+    
+      /* Original OpenCluely overlay surfaces; Interviewmax font rules remain intact. */
+      .chat-container {
+        background: linear-gradient(135deg, rgba(0, 0, 0, 0.3) 0%, rgba(20, 20, 20, 0.4) 100%) !important;
+        backdrop-filter: blur(25px) !important;
+        -webkit-backdrop-filter: blur(25px) !important;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        box-shadow: 0 4px 25px rgba(0, 0, 0, 0.15) !important;
+      }
+      .chat-header, .chat-input {
+        background: rgba(0, 0, 0, 0.2) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+        border-color: rgba(255, 255, 255, 0.08) !important;
+      }
+      .message, .message.transcription, .message.system, .message.error,
+      .message.user, .message.assistant {
+        background: rgba(255, 255, 255, 0.08) !important;
+        backdrop-filter: blur(5px) !important;
+        -webkit-backdrop-filter: blur(5px) !important;
+        border: 0 !important;
+        border-left: 3px solid rgba(255, 255, 255, 0.2) !important;
+        border-radius: 8px;
+        padding-left: 16px;
+        padding-right: 16px;
+        box-shadow: none !important;
+      }
+      .message.transcription {
+        background: rgba(76, 175, 80, 0.15) !important;
+        border-left-color: rgba(76, 175, 80, 0.8) !important;
+      }
+      .message.system { background: rgba(33, 150, 243, 0.1) !important; }
+      .message.error { background: rgba(244, 67, 54, 0.1) !important; }
+      .message.user { background: rgba(255, 152, 0, 0.1) !important; }
+      .message.assistant {
+        background: rgba(156, 39, 176, 0.1) !important;
+        border-left-color: #9c27b0 !important;
+      }
+      .message.assistant code { background: rgba(0, 0, 0, 0.3) !important; }
+      .message.assistant pre { background: rgba(0, 0, 0, 0.4) !important; }
+      .message.assistant pre code { background: transparent !important; }
+      .icon-button, .copy-btn, .send-button, .mic-button {
+        background: rgba(255, 255, 255, 0.15) !important;
+        box-shadow: none !important;
+      }
+      .icon-button:hover, .copy-btn:hover, .send-button:hover, .mic-button:hover {
+        background: rgba(255, 255, 255, 0.25) !important;
+      }
+      .input-container { background: rgba(255, 255, 255, 0.1) !important; }
+      .listening-indicator, .interim-overlay {
+        background: rgba(0, 0, 0, 0.2) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+      }
+
+    
+      /* OpenCluely chat typography. */
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        font-size: 16px !important;
+      }
+      .header-title { font-size: 14px !important; font-weight: 600 !important; }
+      .message-time { font-size: 11px !important; font-weight: 500 !important; }
+      .message-text { font-size: 13px !important; line-height: 1.4 !important; font-weight: 400 !important; }
+      .message.assistant h1 { font-size: 16px !important; }
+      .message.assistant h2 { font-size: 15px !important; }
+      .message.assistant h3 { font-size: 14px !important; }
+      .message.assistant h4, .message.assistant h5, .message.assistant h6 { font-size: 13px !important; }
+      .message.assistant ul, .message.assistant ol, .message.assistant li,
+      .message.assistant p, .message.assistant blockquote { line-height: 1.4 !important; }
+      .message.assistant code, .message.assistant pre {
+        font-family: 'Monaco', 'Menlo', monospace !important;
+        font-size: 11px !important;
+      }
+      .message.assistant pre { line-height: normal !important; }
+      .copy-btn { font-size: 11px !important; }
+      .input-field { font-size: 13px !important; }
+      .status-message, .error-message { font-size: 12px !important; }
+      .listening-text { font-size: 11px !important; font-weight: 500 !important; }
+      .listening-duration { font-size: 10px !important; }
+      .interim-overlay { font-size: 12px !important; line-height: normal !important; }
+
     </style>
   </head>
   <body>

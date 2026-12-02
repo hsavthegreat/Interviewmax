@@ -16,13 +16,13 @@
       }
 
   .command-tab {
-        height: 28px;
+        height: 32px;
         background: linear-gradient(
           135deg,
-          rgba(0, 0, 0, 0.4) 0%,
-          rgba(20, 20, 20, 0.5) 100%
+          rgba(3, 7, 13, 0.76) 0%,
+          rgba(12, 18, 28, 0.72) 100%
         );
-        backdrop-filter: blur(20px);
+        backdrop-filter: blur(22px);
         border-radius: 8px;
         display: flex;
         align-items: center;
@@ -30,8 +30,9 @@
         gap: 16px;
         padding: 0 12px;
         color: rgba(255, 255, 255, 0.9);
-        font-size: 11px;
-        font-weight: 600;
+        font-size: 12px;
+        font-weight: 650;
+        letter-spacing: 0.01em;
         -webkit-app-region: drag;
         flex-wrap: nowrap;
         overflow: visible;
@@ -47,8 +48,9 @@
         gap: 8px;
         padding: 6px 10px;
         border-radius: 6px;
-        color: rgba(255, 255, 255, 0.9);
-        font-size: 12px;
+        color: #f8fafc;
+        font-size: 13px;
+        font-weight: 550;
         cursor: pointer;
         transition: all 0.2s ease;
         -webkit-app-region: no-drag;
@@ -66,8 +68,9 @@
       }
 
       .command-item span {
-        color: rgba(255, 255, 255, 0.6);
-        font-size: 11px;
+        color: rgba(248, 250, 252, 0.88);
+        font-size: 12px;
+        font-weight: 600;
       }
 
       .command-item.recording i {
@@ -196,8 +199,8 @@
         border: 1px solid rgba(255, 255, 255, 0.2);
         border-radius: 4px;
         color: rgba(255, 255, 255, 0.95);
-        font-size: 11px;
-        font-weight: 600;
+        font-size: 12px;
+        font-weight: 650;
         outline: none;
         padding: 4px 8px;
         min-width: 65px;
@@ -349,6 +352,26 @@
       .shortcuts-footer a:hover {
         text-decoration: underline;
       }
+    
+      /* Original OpenCluely toolbar surface; retain Interviewmax typography. */
+      .command-tab {
+        background: linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(20, 20, 20, 0.5) 100%) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        box-shadow: none !important;
+      }
+      .command-item:hover, .command-item.active:hover, #infoButton:hover {
+        background: rgba(255, 255, 255, 0.1) !important;
+        box-shadow: none !important;
+      }
+
+    
+      /* OpenCluely toolbar typography. */
+      .command-tab { font-size: 11px; font-weight: 600; letter-spacing: normal; }
+      .command-item { font-size: 12px; font-weight: 400; }
+      .command-item span { font-size: 11px; font-weight: 400; }
+
     </style>
   </head>
   <body>
@@ -364,7 +387,7 @@
       <div class="command-separator"></div>
       <div class="command-item" id="skillIndicator">
         <i class="fas fa-brain"></i>
-        <span>DSA</span>
+        <span>General</span>
       </div>
       <div class="command-separator"></div>
       <div class="command-item" id="languageSelector">
